@@ -16,5 +16,3 @@ The detector is pretrained; this repository does not train or fine-tune the mode
 ## Development
 `npm install` · `npm run dev` · `npm run build`
 
-## Knowledge base
-The modular technical reference is maintained in [`docs/kb/`](docs/kb/README.md). Start with [`docs/kb/00-index.md`](docs/kb/00-index.md).
