@@ -1,0 +1,29 @@
+{
+  "id": "/",
+  "name": "Vision Label Studio",
+  "short_name": "Vision",
+  "description": "Vision Label Studio workspace",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#15101c",
+  "theme_color": "#f472b6",
+  "icons": [
+    {
+      "src": "/icons/vision.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "productivity",
+    "education",
+    "developer"
+  ]
+}
