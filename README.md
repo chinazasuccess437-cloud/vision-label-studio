@@ -1,19 +1,16 @@
 # Vision Label Studio
 
-A browser-based image annotation workspace for creating normalized bounding-box labels.
+A browser-based image annotation workspace for axis-aligned object detection boxes.
 
 ## Annotation workflow
 - Loads a local image in the browser.
-- Draws and edits axis-aligned bounding boxes.
-- Supports custom object classes and per-class annotation counts.
-- Validates non-empty labels, positive box dimensions and normalized bounds.
-- Exports image dimensions, normalized coordinates, class counts and validation metadata as JSON.
-
-## Coordinate contract
-Coordinates are normalized to the range 0–1 relative to the displayed image. The exported metadata includes the source image's natural pixel dimensions when available.
+- Draws bounding boxes and assigns custom object classes.
+- Stores coordinates normalized to 0–1.
+- Validates labels, positive dimensions and normalized bounds before export.
+- Exports a descriptive native JSON format or COCO object-detection JSON with pixel-space boxes, categories, image dimensions and annotation areas.
 
 ## Privacy and limitations
-Images remain in the browser; no image recognition model or automatic labeling service is connected. Annotations are human-created labels. This tool does not yet export COCO or YOLO datasets.
+Images remain in the browser; no image recognition model or automatic labeling service is connected. Annotations are human-created. COCO export targets bounding-box detection; segmentation masks are not generated. YOLO export is not currently included.
 
 ## Development
 `npm install` · `npm run dev` · `npm run build`
