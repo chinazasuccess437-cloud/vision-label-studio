@@ -1,19 +1,17 @@
 # Vision Label Studio
 
-A browser-based computer-vision annotation workspace for creating axis-aligned object-detection datasets.
+A browser-based computer-vision annotation and pretrained object-detection workspace.
 
-## Annotation workflow
-- Loads local images in the browser; image content is not uploaded.
-- Draws normalized bounding boxes and assigns custom object classes.
-- Validates class labels, positive box dimensions and normalized image bounds before export.
-- Exports native annotation JSON, COCO detection JSON and YOLO-format detection labels with class mappings and image dimensions.
-- Supports undo and per-class annotation counts.
+## Image workflow
+- Loads local images in the browser.
+- Runs a pretrained COCO-SSD Lite MobileNet detector directly in the browser using TensorFlow.js on the CPU.
+- Converts model detections into normalized bounding boxes and class labels that can be reviewed and edited.
+- Supports manual box drawing, custom classes and undo.
+- Checks annotation bounds, high-overlap pairs using intersection-over-union (IoU), and very small boxes.
+- Exports native annotation JSON, COCO detection JSON and YOLO-format detection labels.
 
-## Computer-vision scope
-This project implements human-in-the-loop dataset annotation and format preparation. It does **not** currently run an image-classification or object-detection model, automatically label images, train a detector, or generate segmentation masks. YOLO export is a label-format export, not YOLO model inference or training.
-
-## Data quality and limitations
-Bounding boxes are axis-aligned. The current workflow is single-image focused; a production dataset manager would also need multi-image manifests, split management, duplicate/leakage checks, and dataset-level evaluation. Review exported labels before training.
+## Model and evaluation limits
+The detector is pretrained; this repository does not train or fine-tune the model. The first detection run requires an internet connection to retrieve the model weights. Inference runs in the user's browser on the CPU; no image upload to an application server is required. COCO-SSD is a general object detector, so it may not recognize specialist defects or unusual components. Confidence scores are not a substitute for human verification. YOLO export is label-format export, not YOLO model inference or training. Segmentation masks are not generated.
 
 ## Development
 `npm install` · `npm run dev` · `npm run build`
